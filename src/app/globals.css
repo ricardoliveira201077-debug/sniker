@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: var(--font-unbounded), "Arial Black", sans-serif;
+  --font-body: var(--font-grotesk), "Segoe UI", sans-serif;
+  --font-code: var(--font-jetbrains), monospace;
+
+  --color-void: #05030c;
+  --color-panel: #0c0718;
+  --color-line: #221538;
+  --color-twitch: #9146ff;
+  --color-neon: #b04dff;
+  --color-magenta: #ff3ec8;
+  --color-ice: #3de8ff;
+  --color-gold: #ffb545;
+  --color-mist: #b9a8e6;
+
+  --animate-marquee: marquee 30s linear infinite;
+  --animate-spin-slow: spin 26s linear infinite;
+  --animate-float-y: floaty 7s ease-in-out infinite;
+  --animate-pulse-dot: pulsedot 1.6s ease-in-out infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes floaty {
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-16px);
+    }
+  }
+  @keyframes pulsedot {
+    0%,
+    100% {
+      opacity: 1;
+      box-shadow: 0 0 0 0 rgba(145, 70, 255, 0.55);
+    }
+    50% {
+      opacity: 0.65;
+      box-shadow: 0 0 0 7px rgba(145, 70, 255, 0);
+    }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-void);
+  color: #efeaff;
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-twitch);
+  color: #fff;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #07040f;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #9146ff, #ff3ec8);
+  border-radius: 8px;
+}
+
+/* ---------- custom utilities ---------- */
+
+.text-stroke {
+  -webkit-text-stroke: 1.5px rgba(176, 77, 255, 0.75);
+  color: transparent;
+}
+
+.text-stroke-faint {
+  -webkit-text-stroke: 1px rgba(185, 168, 230, 0.22);
+  color: transparent;
+}
+
+.grad-text {
+  background: linear-gradient(92deg, #b04dff 0%, #ff3ec8 45%, #3de8ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.grad-gold {
+  background: linear-gradient(92deg, #ffd98a 0%, #ffb545 55%, #ff7847 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glass {
+  background: linear-gradient(160deg, rgba(20, 12, 40, 0.72), rgba(10, 6, 22, 0.85));
+  border: 1px solid rgba(145, 70, 255, 0.22);
+  backdrop-filter: blur(14px);
+}
+
+.glow-purple {
+  box-shadow:
+    0 0 24px rgba(145, 70, 255, 0.35),
+    0 0 80px rgba(145, 70, 255, 0.18);
+}
+
+.glow-magenta {
+  box-shadow: 0 0 34px rgba(255, 62, 200, 0.35);
+}
+
+.glow-gold {
+  box-shadow:
+    0 0 22px rgba(255, 181, 69, 0.3),
+    0 0 70px rgba(255, 181, 69, 0.14);
+}
+
+.noise::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.grid-floor {
+  background-image:
+    linear-gradient(rgba(145, 70, 255, 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(145, 70, 255, 0.16) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 100%, black 20%, transparent 75%);
+}
+
+.card-sheen {
+  position: relative;
+  overflow: hidden;
+}
+.card-sheen::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(
+    115deg,
+    transparent 40%,
+    rgba(255, 255, 255, 0.08) 50%,
+    transparent 60%
+  );
+  transform: translateX(-70%);
+  transition: transform 0.9s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+.card-sheen:hover::before {
+  transform: translateX(70%);
+}
+
+.ring-dash {
+  background-image: repeating-conic-gradient(
+    rgba(145, 70, 255, 0.65) 0deg 12deg,
+    transparent 12deg 24deg
+  );
+  mask-image: radial-gradient(closest-side, transparent 78%, black 79%);
+  -webkit-mask-image: radial-gradient(closest-side, transparent 78%, black 79%);
+}
