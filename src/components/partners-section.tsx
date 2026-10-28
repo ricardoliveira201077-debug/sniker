@@ -26,16 +26,29 @@ function FeaturedCard({ partner }: { partner: Partner }) {
       />
       <div className="grid lg:grid-cols-[1.05fr_1fr]">
         {/* art */}
-        <div className="relative min-h-[260px] overflow-hidden lg:min-h-[460px]">
-          {partner.image && (
-            <Image
-              src={partner.image}
-              alt={`Parceiro oficial ${partner.name}`}
-              fill
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-cover transition-transform duration-700 group-hover:scale-[1.06]"
-            />
-          )}
+        <div className="relative min-h-[260px] overflow-hidden bg-[radial-gradient(circle_at_30%_25%,rgba(255,181,69,0.16),transparent_62%)] lg:min-h-[460px]">
+          {partner.image &&
+            (partner.image.endsWith(".svg") ? (
+              <div className="absolute inset-0 flex items-center justify-center p-8 sm:p-12">
+                <div className="relative w-full max-w-[340px] rounded-3xl bg-white px-8 py-7 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.85)] ring-1 ring-white/50 transition-transform duration-700 group-hover:scale-[1.04]">
+                  <Image
+                    src={partner.image}
+                    alt={`Logotipo do parceiro ${partner.name}`}
+                    width={500}
+                    height={164}
+                    className="h-auto w-full"
+                  />
+                </div>
+              </div>
+            ) : (
+              <Image
+                src={partner.image}
+                alt={`Parceiro oficial ${partner.name}`}
+                fill
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="object-cover transition-transform duration-700 group-hover:scale-[1.06]"
+              />
+            ))}
           <div className="absolute inset-0 bg-gradient-to-t from-panel via-panel/20 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-panel/30 lg:to-panel" />
           <div className="absolute left-5 top-5 flex items-center gap-2 rounded-full border border-white/20 bg-black/55 px-4 py-2 backdrop-blur">
             <BadgeCheck className="h-4 w-4 text-ice" />
@@ -136,17 +149,28 @@ function CompactCard({ partner, index }: { partner: Partner; index: number }) {
         style={{ ["--accent" as string]: accent }}
         className="card-sheen group relative flex h-full flex-col gap-4 overflow-hidden rounded-3xl border border-line bg-panel/80 p-6 transition-colors duration-300 hover:border-[color:var(--accent)]/50"
       >
-        <div className="relative h-36 overflow-hidden rounded-2xl">
-          {partner.image && (
-            <Image
-              src={partner.image}
-              alt={`Parceiro oficial ${partner.name}`}
-              fill
-              sizes="(min-width: 1024px) 33vw, 100vw"
-              className="object-cover transition-transform duration-700 group-hover:scale-[1.07]"
-            />
-          )}
-          <div className="absolute inset-0 bg-gradient-to-t from-panel to-transparent" />
+        <div className="relative flex h-36 items-center justify-center overflow-hidden rounded-2xl bg-[radial-gradient(circle_at_50%_35%,rgba(255,181,69,0.18),transparent_65%)]">
+          {partner.image &&
+            (partner.image.endsWith(".svg") ? (
+              <div className="relative z-10 rounded-2xl bg-white px-5 py-3.5 shadow-[0_16px_36px_-18px_rgba(0,0,0,0.9)] ring-1 ring-white/50 transition-transform duration-700 group-hover:scale-[1.05]">
+                <Image
+                  src={partner.image}
+                  alt={`Logotipo do parceiro ${partner.name}`}
+                  width={300}
+                  height={98}
+                  className="h-8 w-auto"
+                />
+              </div>
+            ) : (
+              <Image
+                src={partner.image}
+                alt={`Parceiro oficial ${partner.name}`}
+                fill
+                sizes="(min-width: 1024px) 33vw, 100vw"
+                className="object-cover transition-transform duration-700 group-hover:scale-[1.07]"
+              />
+            ))}
+          <div className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-panel/80 to-transparent" />
           <span className="absolute left-4 top-4 rounded-full border border-white/20 bg-black/55 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.24em] text-white backdrop-blur">
             Parceiro Oficial
           </span>

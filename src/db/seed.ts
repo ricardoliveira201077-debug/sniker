@@ -18,7 +18,7 @@ const seedData = [
     ],
     code: null,
     affiliateUrl: "https://sportaza-5178.com/pt/#registration",
-    image: "/images/partner-sportaza.jpg",
+    image: "/images/partner-sportaza.svg",
     accent: "#ffb545",
     featured: true,
     active: true,
