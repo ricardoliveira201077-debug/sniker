@@ -5,6 +5,7 @@ import { partners } from "@/db/schema";
 
 const FALLBACK_URLS: Record<string, string> = {
   sportaza: "https://sportaza-5178.com/pt/#registration",
+  betclic: "https://www.betclic.pt/register?af_sub5=SNIK2F8N",
 };
 
 export async function GET(

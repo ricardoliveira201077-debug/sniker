@@ -33,6 +33,30 @@ export const FALLBACK_PARTNERS: Partner[] = [
     clicks: 0,
     createdAt: new Date(),
   },
+  {
+    id: 1,
+    name: "Betclic",
+    slug: "betclic",
+    tagline: "Apostas, Casino & Jogos ao Vivo",
+    bonus: "OFERTA DE BOAS-VINDAS",
+    description:
+      "Um dos operadores de referência do mercado português: apostas desportivas, casino e casino ao vivo na mesma conta. Regista-te pelo link oficial da stream e a oferta de boas-vindas fica associada à tua conta.",
+    perks: [
+      "Apostas desportivas e mercados ao vivo",
+      "Casino, slots e casino ao vivo",
+      "Apps para iOS e Android",
+      "Licenciado pelo SRIJ",
+    ],
+    code: null,
+    affiliateUrl: "https://www.betclic.pt/register?af_sub5=SNIK2F8N",
+    image: "/images/partner-betclic.svg",
+    accent: "#d2161e",
+    featured: false,
+    active: true,
+    sortOrder: 2,
+    clicks: 0,
+    createdAt: new Date(),
+  },
 ];
 
 export async function getActivePartners(): Promise<Partner[]> {
