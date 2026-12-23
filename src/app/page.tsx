@@ -1,26 +1,22 @@
-import { getActivePartners } from "@/lib/partners";
+import { PARTNERS } from "@/data/partners";
 import { Nav } from "@/components/nav";
 import { Hero } from "@/components/hero";
 import { Marquee } from "@/components/marquee";
 import { PartnersSection } from "@/components/partners-section";
-import { TwitchSection } from "@/components/twitch-section";
+import { KickSection } from "@/components/kick-section";
 import { About } from "@/components/about";
 import { Footer } from "@/components/footer";
 import { AgeGate } from "@/components/age-gate";
 
-export const dynamic = "force-dynamic";
-
-export default async function Home() {
-  const partners = await getActivePartners();
-
+export default function Home() {
   return (
     <main className="relative min-h-screen bg-void text-white">
       <AgeGate />
       <Nav />
-      <Hero partnerCount={partners.length} />
+      <Hero partnerCount={PARTNERS.length} />
       <Marquee />
-      <PartnersSection partners={partners} />
-      <TwitchSection />
+      <PartnersSection />
+      <KickSection />
       <About />
       <Footer />
 

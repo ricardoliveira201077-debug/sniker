@@ -1,4 +1,6 @@
-import emblem from "@/assets/emblem.png";
+"use client";
+
+const emblem = "/images/emblem.png";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ShieldCheck, X } from "lucide-react";

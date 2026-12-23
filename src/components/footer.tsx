@@ -1,4 +1,4 @@
-import emblem from "@/assets/emblem.png";
+const emblem = "/images/emblem.png";
 import { KICK_URL } from "@/data/partners";
 import { ExternalLink, HeartHandshake, ShieldAlert } from "lucide-react";
 import {

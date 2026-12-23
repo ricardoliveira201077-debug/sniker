@@ -1,4 +1,6 @@
-import emblem from "@/assets/emblem.png";
+"use client";
+
+const emblem = "/images/emblem.png";
 import { motion } from "framer-motion";
 import { ArrowDown, Link2, ShieldCheck, Sparkles } from "lucide-react";
 import { KickIcon } from "./brand-icons";

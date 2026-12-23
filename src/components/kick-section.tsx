@@ -1,4 +1,4 @@
-import mascot from "@/assets/mascot.png";
+const mascot = "/images/mascot.png";
 import { CalendarClock, Gift, MessageCircle } from "lucide-react";
 import { KickIcon } from "./brand-icons";
 import { KICK_URL } from "@/data/partners";

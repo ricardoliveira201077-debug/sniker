@@ -1,5 +1,5 @@
-import sportazaLogo from "@/assets/partner-sportaza.svg";
-import betclicLogo from "@/assets/partner-betclic.svg";
+const sportazaLogo = "/images/partner-sportaza.svg";
+const betclicLogo = "/images/partner-betclic.svg";
 
 export type Partner = {
   name: string;
