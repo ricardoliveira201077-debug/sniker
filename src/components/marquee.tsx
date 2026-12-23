@@ -12,7 +12,7 @@ const ITEMS = [
 export function Marquee() {
   const row = [...ITEMS, ...ITEMS];
   return (
-    <div className="relative overflow-hidden border-y border-twitch/25 bg-panel/80 py-4">
+    <div className="relative overflow-hidden border-y border-kick/25 bg-panel/80 py-4">
       <div className="flex w-max animate-marquee items-center">
         {[0, 1].map((half) => (
           <div key={half} className="flex items-center" aria-hidden={half === 1}>
@@ -25,7 +25,7 @@ export function Marquee() {
                   {item}
                 </span>
                 <Zap
-                  className="h-3.5 w-3.5 shrink-0 text-twitch"
+                  className="h-3.5 w-3.5 shrink-0 text-kick"
                   fill="currentColor"
                 />
               </span>

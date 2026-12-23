@@ -1,7 +1,8 @@
-import Image from "next/image";
+import emblem from "@/assets/emblem.png";
+import { KICK_URL } from "@/data/partners";
 import { ExternalLink, HeartHandshake, ShieldAlert } from "lucide-react";
 import {
-  TwitchIcon,
+  KickIcon,
   YouTubeIcon,
   InstagramIcon,
   XIcon,
@@ -9,11 +10,11 @@ import {
 } from "./brand-icons";
 
 const SOCIALS = [
-  { icon: TwitchIcon, label: "Twitch", href: "https://twitch.tv/sniker2k16" },
-  { icon: YouTubeIcon, label: "YouTube", href: "https://youtube.com/@sniker2k16" },
-  { icon: DiscordIcon, label: "Discord", href: "https://discord.gg/sniker2k16" },
-  { icon: InstagramIcon, label: "Instagram", href: "https://instagram.com/sniker2k16" },
-  { icon: XIcon, label: "X / Twitter", href: "https://x.com/sniker2k16" },
+  { icon: KickIcon, label: "Kick", href: KICK_URL },
+  { icon: YouTubeIcon, label: "YouTube", href: "https://youtube.com/@snikerhd" },
+  { icon: DiscordIcon, label: "Discord", href: "https://discord.gg/snikerhd" },
+  { icon: InstagramIcon, label: "Instagram", href: "https://instagram.com/snikerhd" },
+  { icon: XIcon, label: "X / Twitter", href: "https://x.com/snikerhd" },
 ];
 
 export function Footer() {
@@ -22,18 +23,16 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8">
         <div className="flex flex-col items-start justify-between gap-10 lg:flex-row lg:items-center">
           <div className="flex items-center gap-4">
-            <span className="relative h-14 w-14 overflow-hidden rounded-2xl border border-twitch/40 glow-purple">
-              <Image
-                src="/images/emblem.png"
-                alt="Emblema sniker2k16"
-                fill
-                sizes="56px"
-                className="object-cover"
+            <span className="relative h-14 w-14 overflow-hidden rounded-2xl border border-kick/40 glow-kick">
+              <img
+                src={emblem}
+                alt="Emblema snikerhd"
+                className="absolute inset-0 h-full w-full object-cover"
               />
             </span>
             <div>
               <p className="font-display text-lg font-bold tracking-[0.14em] text-white">
-                SNIKER<span className="grad-text">2K16</span>
+                SNIKER<span className="grad-text">HD</span>
               </p>
               <p className="text-xs uppercase tracking-[0.24em] text-mist">
                 Hub oficial de parcerias
@@ -50,7 +49,7 @@ export function Footer() {
                 rel="noopener noreferrer"
                 aria-label={label}
                 title={label}
-                className="flex h-12 w-12 items-center justify-center rounded-2xl border border-line bg-void/60 text-mist transition-all duration-300 hover:-translate-y-1 hover:border-twitch hover:text-white hover:glow-purple"
+                className="flex h-12 w-12 items-center justify-center rounded-2xl border border-line bg-void/60 text-mist transition-all duration-300 hover:-translate-y-1 hover:border-kick hover:text-white hover:glow-kick"
               >
                 <Icon className="h-5 w-5" />
               </a>
@@ -91,7 +90,7 @@ export function Footer() {
 
         <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-line pt-8 sm:flex-row">
           <p className="text-xs text-mist">
-            © {new Date().getFullYear()} sniker2k16 · Todos os direitos reservados
+            © {new Date().getFullYear()} snikerhd · Todos os direitos reservados
           </p>
           <p className="text-[11px] uppercase tracking-[0.24em] text-mist/70">
             Feito com orgulho em Portugal

@@ -1,4 +1,3 @@
-"use client";
 
 import { useEffect, useRef } from "react";
 
@@ -40,7 +39,7 @@ export function Starfield({ className = "" }: { className?: string }) {
         r: Math.random() * 1.8 + 0.4,
         vx: (Math.random() - 0.5) * 0.22,
         vy: (Math.random() - 0.5) * 0.22,
-        hue: Math.random() > 0.75 ? 315 : 265,
+        hue: Math.random() > 0.75 ? 180 : 105,
         alpha: Math.random() * 0.5 + 0.15,
       }));
     };
@@ -86,7 +85,7 @@ export function Starfield({ className = "" }: { className?: string }) {
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
-            ctx.strokeStyle = `rgba(145, 70, 255, ${0.09 * (1 - dist / 110)})`;
+            ctx.strokeStyle = `rgba(83, 252, 24, ${0.09 * (1 - dist / 110)})`;
             ctx.lineWidth = 0.6;
             ctx.stroke();
           }

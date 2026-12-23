@@ -1,4 +1,3 @@
-import Image from "next/image";
 import {
   ArrowUpRight,
   BadgeCheck,
@@ -8,12 +7,12 @@ import {
   Lock,
   MousePointerClick,
 } from "lucide-react";
-import type { Partner } from "@/lib/partners";
+import { PARTNERS, type Partner } from "@/data/partners";
 import { CopyCode } from "./copy-code";
 import { Reveal } from "./reveal";
 
 function FeaturedCard({ partner }: { partner: Partner }) {
-  const accent = partner.accent ?? "#ffb545";
+  const accent = partner.accent;
   return (
     <article
       style={{ ["--accent" as string]: accent }}
@@ -28,10 +27,10 @@ function FeaturedCard({ partner }: { partner: Partner }) {
         {/* art */}
         <div className="relative min-h-[260px] overflow-hidden bg-[radial-gradient(circle_at_30%_25%,rgba(255,181,69,0.16),transparent_62%)] lg:min-h-[460px]">
           {partner.image &&
-            (partner.image.endsWith(".svg") ? (
+            (partner.image.includes("svg") ? (
               <div className="absolute inset-0 flex items-center justify-center p-8 sm:p-12">
                 <div className="relative w-full max-w-[340px] rounded-3xl bg-white px-8 py-7 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.85)] ring-1 ring-white/50 transition-transform duration-700 group-hover:scale-[1.04]">
-                  <Image
+                  <img
                     src={partner.image}
                     alt={`Logotipo do parceiro ${partner.name}`}
                     width={500}
@@ -41,12 +40,10 @@ function FeaturedCard({ partner }: { partner: Partner }) {
                 </div>
               </div>
             ) : (
-              <Image
+              <img
                 src={partner.image}
                 alt={`Parceiro oficial ${partner.name}`}
-                fill
-                sizes="(min-width: 1024px) 50vw, 100vw"
-                className="object-cover transition-transform duration-700 group-hover:scale-[1.06]"
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.06]"
               />
             ))}
           <div className="absolute inset-0 bg-gradient-to-t from-panel via-panel/20 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-panel/30 lg:to-panel" />
@@ -86,7 +83,7 @@ function FeaturedCard({ partner }: { partner: Partner }) {
           </p>
 
           <ul className="grid gap-2.5 sm:grid-cols-2">
-            {(partner.perks ?? []).map((perk) => (
+            {partner.perks.map((perk) => (
               <li key={perk} className="flex items-start gap-2 text-[13px] text-white/85">
                 <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[color:var(--accent)]" />
                 {perk}
@@ -114,7 +111,7 @@ function FeaturedCard({ partner }: { partner: Partner }) {
 
           <div className="mt-auto flex flex-col gap-3 pt-1 sm:flex-row sm:items-center">
             <a
-              href={`/go/${partner.slug}`}
+              href={partner.affiliateUrl}
               target="_blank"
               rel="noopener noreferrer sponsored"
               className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl px-6 py-4 text-sm font-bold uppercase tracking-[0.16em] text-black transition-transform duration-300 hover:scale-[1.03] glow-gold"
@@ -127,7 +124,7 @@ function FeaturedCard({ partner }: { partner: Partner }) {
             </a>
             <span className="inline-flex items-center justify-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-mist">
               <MousePointerClick className="h-3.5 w-3.5" />
-              {partner.clicks > 0 ? `${partner.clicks} resgates` : "Novo"}
+              Link verificado
             </span>
           </div>
 
@@ -142,7 +139,7 @@ function FeaturedCard({ partner }: { partner: Partner }) {
 }
 
 function CompactCard({ partner, index }: { partner: Partner; index: number }) {
-  const accent = partner.accent ?? "#9146ff";
+  const accent = partner.accent;
   return (
     <Reveal delay={index * 0.08}>
       <article
@@ -151,9 +148,9 @@ function CompactCard({ partner, index }: { partner: Partner; index: number }) {
       >
         <div className="relative flex h-36 items-center justify-center overflow-hidden rounded-2xl bg-[radial-gradient(circle_at_50%_35%,rgba(255,181,69,0.18),transparent_65%)]">
           {partner.image &&
-            (partner.image.endsWith(".svg") ? (
+            (partner.image.includes("svg") ? (
               <div className="relative z-10 rounded-2xl bg-white px-5 py-3.5 shadow-[0_16px_36px_-18px_rgba(0,0,0,0.9)] ring-1 ring-white/50 transition-transform duration-700 group-hover:scale-[1.05]">
-                <Image
+                <img
                   src={partner.image}
                   alt={`Logotipo do parceiro ${partner.name}`}
                   width={300}
@@ -162,12 +159,10 @@ function CompactCard({ partner, index }: { partner: Partner; index: number }) {
                 />
               </div>
             ) : (
-              <Image
+              <img
                 src={partner.image}
                 alt={`Parceiro oficial ${partner.name}`}
-                fill
-                sizes="(min-width: 1024px) 33vw, 100vw"
-                className="object-cover transition-transform duration-700 group-hover:scale-[1.07]"
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.07]"
               />
             ))}
           <div className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-panel/80 to-transparent" />
@@ -186,7 +181,7 @@ function CompactCard({ partner, index }: { partner: Partner; index: number }) {
         </p>
         {partner.code && <CopyCode code={partner.code} accent={accent} />}
         <a
-          href={`/go/${partner.slug}`}
+          href={partner.affiliateUrl}
           target="_blank"
           rel="noopener noreferrer sponsored"
           className="mt-auto inline-flex items-center justify-center gap-2 rounded-xl border border-[color:var(--accent)]/50 bg-[color:var(--accent)]/10 px-5 py-3.5 text-xs font-bold uppercase tracking-[0.18em] text-white transition-all duration-300 hover:bg-[color:var(--accent)]/25"
@@ -202,7 +197,7 @@ function CompactCard({ partner, index }: { partner: Partner; index: number }) {
 function LockedCard({ index }: { index: number }) {
   return (
     <Reveal delay={0.1 + index * 0.08}>
-      <div className="relative flex h-full min-h-[320px] flex-col items-center justify-center gap-4 overflow-hidden rounded-3xl border border-dashed border-twitch/30 bg-panel/40 p-8 text-center">
+      <div className="relative flex h-full min-h-[320px] flex-col items-center justify-center gap-4 overflow-hidden rounded-3xl border border-dashed border-kick/30 bg-panel/40 p-8 text-center">
         <div
           className="pointer-events-none absolute inset-0 opacity-[0.07]"
           style={{
@@ -211,7 +206,7 @@ function LockedCard({ index }: { index: number }) {
           }}
           aria-hidden="true"
         />
-        <span className="flex h-14 w-14 items-center justify-center rounded-2xl border border-twitch/30 bg-twitch/10">
+        <span className="flex h-14 w-14 items-center justify-center rounded-2xl border border-kick/30 bg-kick/10">
           <Lock className="h-6 w-6 text-neon" />
         </span>
         <h3 className="font-display text-xl font-bold uppercase tracking-wide text-white/90">
@@ -220,7 +215,7 @@ function LockedCard({ index }: { index: number }) {
         <p className="max-w-[240px] text-sm leading-relaxed text-mist">
           Em negociação — anunciada em breve durante a stream. Fica atento.
         </p>
-        <span className="rounded-full border border-twitch/30 px-4 py-1.5 text-[10px] font-bold uppercase tracking-[0.3em] text-neon">
+        <span className="rounded-full border border-kick/30 px-4 py-1.5 text-[10px] font-bold uppercase tracking-[0.3em] text-neon">
           Em Breve
         </span>
       </div>
@@ -228,21 +223,22 @@ function LockedCard({ index }: { index: number }) {
   );
 }
 
-export function PartnersSection({ partners }: { partners: Partner[] }) {
+export function PartnersSection() {
+  const partners = PARTNERS;
   const [featured, ...rest] = partners;
   const lockedCount = Math.max(0, 3 - partners.length);
 
   return (
     <section id="parcerias" className="relative mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
       <div
-        className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-twitch/10 blur-[140px]"
+        className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-kick/10 blur-[140px]"
         aria-hidden="true"
       />
 
       <Reveal className="relative mb-14 flex flex-col items-end justify-between gap-6 sm:mb-16 md:flex-row">
         <div>
           <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.34em] text-neon">
-            <span className="h-px w-10 bg-gradient-to-r from-twitch to-transparent" />
+            <span className="h-px w-10 bg-gradient-to-r from-kick to-transparent" />
             Apenas parceiros verificados
           </p>
           <h2 className="mt-4 font-display text-4xl font-black uppercase leading-[1.02] tracking-tight text-white sm:text-6xl">

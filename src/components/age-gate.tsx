@@ -1,11 +1,10 @@
-"use client";
-
+import emblem from "@/assets/emblem.png";
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { ShieldCheck, X } from "lucide-react";
+import { KICK_URL } from "@/data/partners";
 
-const STORAGE_KEY = "sniker2k16-age-verified";
+const STORAGE_KEY = "snikerhd-age-verified";
 
 export function AgeGate() {
   const [state, setState] = useState<"loading" | "ask" | "denied" | "ok">("loading");
@@ -53,17 +52,14 @@ export function AgeGate() {
             className="glass noise relative w-full max-w-md overflow-hidden rounded-3xl p-8 text-center sm:p-10"
           >
             <div
-              className="pointer-events-none absolute -top-24 left-1/2 h-56 w-56 -translate-x-1/2 rounded-full bg-twitch/30 blur-[80px]"
+              className="pointer-events-none absolute -top-24 left-1/2 h-56 w-56 -translate-x-1/2 rounded-full bg-kick/30 blur-[80px]"
               aria-hidden="true"
             />
-            <div className="relative mx-auto h-20 w-20 overflow-hidden rounded-2xl border border-twitch/50 glow-purple">
-              <Image
-                src="/images/emblem.png"
-                alt="Emblema sniker2k16"
-                fill
-                sizes="80px"
-                className="object-cover"
-                priority
+            <div className="relative mx-auto h-20 w-20 overflow-hidden rounded-2xl border border-kick/50 glow-kick">
+              <img
+                src={emblem}
+                alt="Emblema snikerhd"
+                className="absolute inset-0 h-full w-full object-cover"
               />
             </div>
 
@@ -80,7 +76,7 @@ export function AgeGate() {
                 <div className="mt-7 flex flex-col gap-3">
                   <button
                     onClick={confirm}
-                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-twitch via-neon to-magenta px-6 py-4 text-sm font-bold uppercase tracking-[0.16em] text-white transition-transform duration-300 hover:scale-[1.03] glow-purple"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-kick via-neon to-lime px-6 py-4 text-sm font-bold uppercase tracking-[0.16em] text-black transition-transform duration-300 hover:scale-[1.03] glow-kick"
                   >
                     <ShieldCheck className="h-4 w-4" />
                     Sim, tenho +18 anos
@@ -104,13 +100,13 @@ export function AgeGate() {
                 </h2>
                 <p className="mt-3 text-sm leading-relaxed text-mist">
                   Este conteúdo não é adequado para menores. Continua a seguir a
-                  stream na Twitch — lá és sempre bem-vindo.
+                  stream na Kick — lá és sempre bem-vindo.
                 </p>
                 <a
-                  href="https://twitch.tv/sniker2k16"
-                  className="mt-7 inline-flex items-center justify-center gap-2 rounded-xl bg-twitch px-6 py-4 text-sm font-bold uppercase tracking-[0.16em] text-white glow-purple"
+                  href={KICK_URL}
+                  className="mt-7 inline-flex items-center justify-center gap-2 rounded-xl bg-kick px-6 py-4 text-sm font-bold uppercase tracking-[0.16em] text-black glow-kick"
                 >
-                  Ir para a Twitch
+                  Ir para a Kick
                 </a>
               </>
             )}

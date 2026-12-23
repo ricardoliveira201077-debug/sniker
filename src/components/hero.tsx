@@ -1,9 +1,8 @@
-"use client";
-
-import Image from "next/image";
+import emblem from "@/assets/emblem.png";
 import { motion } from "framer-motion";
 import { ArrowDown, Link2, ShieldCheck, Sparkles } from "lucide-react";
-import { TwitchIcon } from "./brand-icons";
+import { KickIcon } from "./brand-icons";
+import { KICK_URL } from "@/data/partners";
 import { Starfield } from "./starfield";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -22,8 +21,8 @@ export function Hero({ partnerCount }: { partnerCount: number }) {
     >
       {/* ambient glows */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <div className="absolute -top-40 left-1/2 h-[560px] w-[900px] -translate-x-1/2 rounded-full bg-twitch/25 blur-[140px]" />
-        <div className="absolute right-[-180px] top-1/3 h-[420px] w-[420px] rounded-full bg-magenta/15 blur-[120px]" />
+        <div className="absolute -top-40 left-1/2 h-[560px] w-[900px] -translate-x-1/2 rounded-full bg-kick/25 blur-[140px]" />
+        <div className="absolute right-[-180px] top-1/3 h-[420px] w-[420px] rounded-full bg-lime/15 blur-[120px]" />
         <div className="absolute bottom-[-200px] left-[-160px] h-[420px] w-[520px] rounded-full bg-ice/10 blur-[130px]" />
       </div>
       <div className="grid-floor pointer-events-none absolute inset-x-0 bottom-0 h-[45%]" />
@@ -33,9 +32,9 @@ export function Hero({ partnerCount }: { partnerCount: number }) {
         {/* copy */}
         <div className="flex max-w-2xl flex-col items-center text-center lg:items-start lg:text-left">
           <motion.div {...fadeUp(0.05)}>
-            <span className="inline-flex items-center gap-2.5 rounded-full border border-twitch/40 bg-twitch/10 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.3em] text-neon">
-              <span className="h-2 w-2 rounded-full bg-twitch animate-pulse-dot" />
-              twitch.tv/sniker2k16
+            <span className="inline-flex items-center gap-2.5 rounded-full border border-kick/40 bg-kick/10 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.3em] text-neon">
+              <span className="h-2 w-2 rounded-full bg-kick animate-pulse-dot" />
+              kick.com/snikerhd
             </span>
           </motion.div>
 
@@ -47,9 +46,8 @@ export function Hero({ partnerCount }: { partnerCount: number }) {
               SNIKER
             </span>
             <span className="block text-[16vw] tracking-tight sm:text-8xl lg:text-[104px]">
-              <span className="text-stroke">2K</span>
-              <span className="grad-text drop-shadow-[0_0_28px_rgba(176,77,255,0.45)]">
-                16
+              <span className="grad-text drop-shadow-[0_0_28px_rgba(83,252,24,0.45)]">
+                HD
               </span>
             </span>
           </motion.h1>
@@ -70,19 +68,19 @@ export function Hero({ partnerCount }: { partnerCount: number }) {
           >
             <a
               href="#parcerias"
-              className="card-sheen inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-twitch via-neon to-magenta px-7 py-4 text-sm font-bold uppercase tracking-[0.16em] text-white transition-transform duration-300 hover:scale-[1.05] glow-purple"
+              className="card-sheen inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-kick via-neon to-lime px-7 py-4 text-sm font-bold uppercase tracking-[0.16em] text-black transition-transform duration-300 hover:scale-[1.05] glow-kick"
             >
               Ver Parcerias
               <ArrowDown className="h-4 w-4" />
             </a>
             <a
-              href="https://twitch.tv/sniker2k16"
+              href={KICK_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 rounded-full border border-twitch/40 bg-white/[0.03] px-7 py-4 text-sm font-bold uppercase tracking-[0.16em] text-white backdrop-blur transition-all duration-300 hover:border-twitch hover:bg-twitch/15"
+              className="inline-flex items-center gap-2.5 rounded-full border border-kick/40 bg-white/[0.03] px-7 py-4 text-sm font-bold uppercase tracking-[0.16em] text-white backdrop-blur transition-all duration-300 hover:border-kick hover:bg-kick/15"
             >
-              <TwitchIcon className="h-4 w-4" />
-              Ver na Twitch
+              <KickIcon className="h-4 w-4" />
+              Ver na Kick
             </a>
           </motion.div>
 
@@ -93,7 +91,7 @@ export function Hero({ partnerCount }: { partnerCount: number }) {
           >
             {[
               { value: `${partnerCount}+`, label: "Parceiros" },
-              { value: "2016", label: "Na Twitch" },
+              { value: "KICK", label: "Plataforma" },
               { value: "PT / EN", label: "Streams" },
             ].map((s) => (
               <div key={s.label} className="px-3 py-4 text-center">
@@ -120,17 +118,14 @@ export function Hero({ partnerCount }: { partnerCount: number }) {
             aria-hidden="true"
           />
           <div
-            className="absolute inset-8 rounded-full bg-twitch/20 blur-3xl"
+            className="absolute inset-8 rounded-full bg-kick/20 blur-3xl"
             aria-hidden="true"
           />
-          <div className="relative aspect-square w-[74%] animate-float-y overflow-hidden rounded-full border-2 border-twitch/50 glow-purple">
-            <Image
-              src="/images/emblem.png"
-              alt="Emblema oficial sniker2k16"
-              fill
-              priority
-              sizes="(min-width: 1024px) 320px, 0px"
-              className="object-cover"
+          <div className="relative aspect-square w-[74%] animate-float-y overflow-hidden rounded-full border-2 border-kick/50 glow-kick">
+            <img
+              src={emblem}
+              alt="Emblema oficial snikerhd"
+              className="absolute inset-0 h-full w-full object-cover"
             />
           </div>
 
@@ -193,7 +188,7 @@ export function Hero({ partnerCount }: { partnerCount: number }) {
         <span className="text-[10px] font-bold uppercase tracking-[0.34em] text-mist transition-colors group-hover:text-white">
           Scroll
         </span>
-        <span className="h-9 w-px bg-gradient-to-b from-twitch to-transparent" />
+        <span className="h-9 w-px bg-gradient-to-b from-kick to-transparent" />
       </motion.a>
     </section>
   );
